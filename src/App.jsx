@@ -7,8 +7,11 @@ import api from "./services/api"
 function App() {
     const [page, setPage] = useState("MyHomePage")
     const [paths, setPaths] = useState([])
-    const [path, setPath] = useState(null)
     const [isCreated, setIsCreated] = useState(null)
+    
+    const [pathId, setPathId] = useState(null)
+    const path = paths.find(item => item.id === pathId)
+    
 
     useEffect(() => {
         async function fetchPaths() {
@@ -42,12 +45,11 @@ function App() {
     //     createPath()
     // }, [isCreated])
 
-    function handleEdit(pathId) {
-        const selectedPath = paths.find(item => item.id === pathId)
-        if (!selectedPath) return
-        setPath(selectedPath)
+    function handleEdit(id) {
+        setPathId(id)
         setPage("MyEditPage")
     }
+
     return (
         <>
             {page === "MyHomePage" ? (

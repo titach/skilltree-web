@@ -1,16 +1,17 @@
 import { useState } from "react";
 import MyButton from "./MyButton";
 import List from "./List";
+import checkDuplicate from "../hooks/checkDuplicate";
 
 export default function SkillInput({ maxLength, skills, onAdd }) {
     const [skill, setSkill] = useState("")
-    const trimmedSkill = skill.trim()
-    const isDuplicate = skills.some(name => name.trim().toLowerCase() === trimmedSkill.toLowerCase())
-    const canAdd = trimmedSkill !== "" && !isDuplicate
+    // const trimmedSkill = skill.trim()
+    // const isDuplicate = skills.some(name => name.trim().toLowerCase() === trimmedSkill.toLowerCase())
+    // const canAdd = trimmedSkill !== "" && !isDuplicate
 
     function addSkill() {
-        if (canAdd) {
-            onAdd(trimmedSkill)
+        if (!checkDuplicate(skills, skill.trim())) {
+            onAdd(skill.trim())
             setSkill("")
         } else {
             alert("กรุณาเพิ่ม skill ที่ไม่ซ้ำกัน!")
@@ -31,9 +32,9 @@ export default function SkillInput({ maxLength, skills, onAdd }) {
                 />
                 <MyButton type="button" name="Add" onClick={addSkill} disabled={!skill.trim()} />
             </div>
-            {skills.length > 0 && (
+            {/* {skills.length > 0 && (
                 <List object={skills} flag={1} />
-            )}
+            )} */}
         </div>
     )
 }

@@ -9,6 +9,7 @@ export default function MyHomePage({ onCreatePage, paths, setPaths, onEdit }) {
                 name="สร้าง Learning Path"
                 onClick={onCreatePage}
             />
+            <hr style={{ border: "none", height: "2px", backgroundColor: '#2f3947'}}/>
             {paths.length > 0 && paths.map((path) => (
                 <Dropdown
                     key={path.id}

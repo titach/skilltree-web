@@ -4,6 +4,7 @@ import SkillInput from "../components/SkillInput"
 import api from "../services/api"
 import pathModel from "../services/pathModel"
 import createPath from "../services/createPath"
+import List from "../components/List"
 
 const MAX_LENGTH = 150
 
@@ -45,6 +46,9 @@ export default function MyCreatePath({ onBack, paths, setPaths, setIsCreated }) 
                     skills={skills}
                     onAdd={skill => setSkills([...skills, skill])}
                 />
+                {skills.length > 0 && (
+                    <List object={skills} flag={1} />
+                )}
                 <MyButton
                     type="submit"
                     name="submit"
