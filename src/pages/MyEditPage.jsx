@@ -1,5 +1,5 @@
 import MyButton from "../components/MyButton";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import EditBox from "../components/EditBox";
 import SkillInput from "../components/SkillInput";
 import api from "../services/api";
@@ -10,12 +10,8 @@ const MAX_LENGTH = 150
 
 export default function MyEditPage({ onBack, target, setPaths }) {
     const skills = target.skills ?? []
-    const [isUpdated, setIsUpdated] = useState(false)
 
     useEffect(() => {
-        // if (skills === target.skills) {
-        //     return
-        // }
         async function fetchSkills() {
             try {
                 const response = await api.get(`/paths/${target.id}/skills`)
@@ -44,11 +40,6 @@ export default function MyEditPage({ onBack, target, setPaths }) {
                 : path
         ))
         deleteSkill(target.id, { name: skillName })
-        // setIsUpdated(previous => !previous)
-
-        // setSkills(skills => skills.filter(skill =>
-        //     skill.name !== skillName
-        // ))
     }
 
     function addSkill(skill) {
@@ -65,12 +56,6 @@ export default function MyEditPage({ onBack, target, setPaths }) {
                 : path
         ))
         createSkill(target.id, [{ name: skill }])
-        // setIsUpdated(previous => !previous)
-        // setSkills(skills => [...skills, {
-        //     id: Math.max(0, ...skills.map(s => s.id)) + 1,
-        //     name: skill,
-        //     progress: 0
-        // }])
     }
 
     return (
@@ -79,13 +64,12 @@ export default function MyEditPage({ onBack, target, setPaths }) {
             <form style={{ display: "grid", gap: "1rem", textAlign: "left", width: "min(26rem, 85vw)" }}>
                 <label style={{ display: "grid", gap: "0.5rem" }}>
                     ชื่อ Path (สูงสุด {MAX_LENGTH} ตัวอักษร)
-                    {/* <input
-                        maxLength={MAX_LENGTH}
-                        value={name}
-                        onChange={event => setName(event.target.value)}
+                    <EditBox
+                        target={[target.id, target.name]}
+                        category="path"
+                        maxValue={MAX_LENGTH}
+                        setPaths={setPaths}
                     />
-                    <MyButton type="submit" name="submit" onClick={editname} disabled={!name.trim()} /> */}
-                    <EditBox target={[target.id, target.name]} category="path" maxValue={MAX_LENGTH} setPaths={setPaths} />
 
                 </label>
                 <label>

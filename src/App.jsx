@@ -26,25 +26,6 @@ function App() {
 
     }, [isCreated])
 
-    // useEffect(() => {
-    //     if (isCreated === null) {
-    //         return
-    //     }
-    //     async function createPath() {
-    //         try {
-    //             const responsePath = await api.post("/paths", isCreated)
-    //             const id = responsePath.data.id
-    //             const responseSkill = await api.post(`paths/${id}/skills`, isCreated.skills)
-    //             alert(`${responsePath.data.message}\n${responseSkill.data.message}`)
-    //             setIsCreated(null)
-    //         } catch (error) {
-    //             console.log(error)
-    //         }
-    //     }
-
-    //     createPath()
-    // }, [isCreated])
-
     function handleEdit(id) {
         setPathId(id)
         setPage("MyEditPage")

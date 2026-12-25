@@ -3,14 +3,17 @@ import MyButton from "./MyButton"
 import List from "./List"
 import api from "../services/api"
 import deletePath from "../services/deletePath"
-import SkillInput from "./SkillInput"
 
 export default function Dropdown({ path, setPaths, onEdit }) {
     const [open, setOpen] = useState(false)
     const [skills, setSkills] = useState(path.skills ?? null)
+    const averageProgress = skills?.length
+        ? skills.reduce((sum, skill) =>
+            sum + skill.progress, 0) / skills.length
+        : 0
 
     useEffect(() => {
-        if (!open || skills !== null) {
+        if (skills !== null) {
             return
         }
         async function fetchSkills() {
@@ -36,6 +39,10 @@ export default function Dropdown({ path, setPaths, onEdit }) {
 
     return (
         <div>
+            <pre>ความคืบหน้ารวม: 
+                <progress value={Math.round(averageProgress)} max={100} />
+                {averageProgress.toFixed(2)} %
+            </pre>
             <MyButton
                 type="button"
                 name={path.name}
@@ -44,12 +51,6 @@ export default function Dropdown({ path, setPaths, onEdit }) {
             {open && skills !== null && (
                 <List object={skills} flag={0} />
             )}
-            {/* <SkillInput
-                maxLength={150}
-                skills={skills}
-                onAdd={skill => setSkills([...skills, skill])}
-            /> */}
-            
             <MyButton
                 type="button"
                 name="แก้ไข"
@@ -60,7 +61,7 @@ export default function Dropdown({ path, setPaths, onEdit }) {
                 name="ลบ"
                 onClick={handleRemove}
             />
-            <hr style={{ borderTop: "1px dashed"}}/>
+            <hr style={{ borderTop: "1px dashed" }} />
         </div>
     )
 }

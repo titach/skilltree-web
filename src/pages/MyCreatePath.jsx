@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import MyButton from "../components/MyButton"
 import SkillInput from "../components/SkillInput"
-import api from "../services/api"
 import pathModel from "../services/pathModel"
 import createPath from "../services/createPath"
 import List from "../components/List"
@@ -19,7 +18,6 @@ export default function MyCreatePath({ onBack, paths, setPaths, setIsCreated }) 
             setPaths(paths => [...paths, newPath])
             createPath(newPath)
             setIsCreated(newPath)
-            // setSkills([])
             onBack()
         } else {
             alert("เพิ่ม skill อย่างน้อย 1 อย่าง")
